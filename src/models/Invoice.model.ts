@@ -246,7 +246,8 @@ const invoiceSchema = new Schema<IInvoice>(
       {
         name: String,
         url: String,
-        type: String,
+        // Wrapped: a bare `type: String` makes Mongoose treat this object as a String
+        type: { type: String },
         description: String,
       },
     ],
